@@ -1,5 +1,7 @@
 # orberad-concierge
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 A plugin for [Orberad](https://github.com/Vasissualiyp/orberad): one chat about your whole fleet of agents.
 Ask who needs you or what happened; the answer links to the agents, and anything you ask it to do waits for your confirm.
 
