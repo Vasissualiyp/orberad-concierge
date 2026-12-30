@@ -1,0 +1,577 @@
+/* The plan card, the command menu, the settings sheet and the agent bar. */
+.cc-plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: var(--t-sm);
+  line-height: var(--lh-sm);
+}
+
+.cc-plan.danger {
+  border-top-color: var(--danger);
+}
+
+.cc-plan.off {
+  color: var(--muted);
+}
+
+.cc-ph {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s1) var(--s2);
+}
+
+.cc-pt {
+  flex: 1 1 160px;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--t-md);
+}
+
+.cc-pmeta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.cc-pa,
+.cc-pwhy,
+.cc-pcaps {
+  color: var(--muted);
+}
+
+.cc-pcaps {
+  font-size: var(--t-xs);
+}
+
+.cc-pw {
+  color: var(--w-limited);
+  font-size: var(--t-xs);
+}
+
+.cc-pstop {
+  padding: var(--s1) var(--s2);
+  border-left: 3px solid var(--danger);
+  background: color-mix(in srgb, var(--danger) 9%, var(--surface));
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.cc-ptext {
+  padding: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+
+.cc-ptext.risk {
+  border-color: var(--w-limited);
+}
+
+.cc-pth {
+  color: var(--muted);
+  font-size: var(--t-xs);
+  font-weight: 600;
+}
+
+.cc-ptext pre {
+  max-height: 180px;
+  margin: var(--s1) 0 0;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: var(--t-code);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.cc-pflags {
+  margin-top: var(--s2);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.cc-pack {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--hit);
+  cursor: pointer;
+}
+
+.cc-pack input,
+.cc-ptick input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.cc-peditor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+}
+
+.cc-peditor textarea {
+  resize: vertical;
+}
+
+.cc-plabel {
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.cc-select {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--hit);
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--border-control);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.cc-prows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cc-prow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--s1) 0;
+  border-top: 1px solid var(--border);
+}
+
+.cc-prow.off > * {
+  opacity: 0.55;
+}
+
+.cc-pr1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.cc-ptick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  min-height: var(--hit);
+  cursor: pointer;
+}
+
+.cc-pplace {
+  flex: 1 1 60px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-pstate {
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.cc-pstate:is(.working, .background) {
+  color: var(--w-working);
+}
+
+.cc-pstate:is(.error, .needs_permission) {
+  color: var(--danger);
+}
+
+.cc-ptitle {
+  overflow: hidden;
+  margin-left: 32px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-pline,
+.cc-pr3 {
+  margin-left: 32px;
+  overflow-wrap: anywhere;
+}
+
+.cc-pr3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.cc-pst {
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.cc-pst.done {
+  color: var(--w-done);
+}
+
+.cc-pst.failed {
+  color: var(--danger);
+}
+
+.cc-pst.skipped {
+  color: var(--w-limited);
+}
+
+.cc-spin {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: var(--s1);
+  border: 2px solid var(--accent);
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -1px;
+  animation: cc-spin 0.8s linear infinite;
+}
+
+@keyframes cc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cc-pex,
+.cc-pdet {
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.cc-pex summary,
+.cc-pdet summary {
+  min-height: var(--hit);
+  align-content: center;
+  cursor: pointer;
+}
+
+.cc-pdet summary {
+  color: var(--text);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.cc-pex ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.cc-psum {
+  font-weight: 600;
+}
+
+.cc-pfoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+/* the command menu */
+.cc-menu {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  font-size: var(--t-sm);
+  line-height: var(--lh-sm);
+}
+
+:is(body, dialog) > .cc-menu {
+  position: fixed;
+  z-index: var(--z-menu);
+  width: min(400px, calc(100vw - 16px));
+  max-height: min(70vh, 520px);
+  padding: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+dialog > .sheet-body > .cc-menu {
+  position: static;
+}
+
+.cc-mlist {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.cc-mi {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 0 var(--s2);
+  min-height: 44px;
+  padding: var(--s1) var(--s2);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cc-mi:hover,
+.cc-mi:focus-visible {
+  background: var(--surface-2);
+}
+
+.cc-mi:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.cc-mi .icon {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+
+.cc-mil {
+  grid-column: 1;
+}
+
+.cc-mi code {
+  grid-column: 1;
+  overflow: hidden;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-mnote {
+  margin: var(--s1) var(--s2);
+  color: var(--muted);
+}
+
+.cc-mfoot {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  margin-top: var(--s1);
+  padding-top: var(--s1);
+  border-top: 1px solid var(--border);
+}
+
+.cc-mfrom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s1) var(--s2);
+  color: var(--muted);
+}
+
+/* the settings sheet and the earlier conversations */
+.cc-set,
+.cc-arch,
+.cc-archlist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.cc-arch,
+.cc-archlist {
+  gap: var(--s2);
+}
+
+.cc-arch > .btn {
+  align-self: flex-start;
+}
+
+.cc-sec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.cc-sec h3 {
+  margin: 0;
+  font-size: var(--t-md);
+}
+
+.cc-sec p {
+  margin: 0;
+}
+
+.cc-sec + .cc-sec {
+  padding-top: var(--s3);
+  border-top: 1px solid var(--border);
+}
+
+.cc-fixed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s2);
+}
+
+.cc-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s2);
+}
+
+.cc-promote {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.cc-arow-line {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.cc-arow {
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding-block: var(--s2);
+  text-align: left;
+}
+
+.cc-arow > span:first-child {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-arch .cc-delall {
+  align-self: flex-start;
+  color: var(--danger);
+}
+
+.cc-view.cc-readonly {
+  gap: var(--s4);
+  height: auto;
+}
+
+/* the bar of a promoted concierge */
+.cc-agentbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.cc-agrow {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.cc-agrow[data-state='working'] .cc-dot {
+  background: var(--w-working);
+}
+
+.cc-agrow:is([data-state='needs_permission'], [data-state='waiting_input']) .cc-dot {
+  background: var(--w-needs_permission);
+}
+
+.cc-agrow:is([data-state='error'], [data-state='limited'], [data-state='gone']) .cc-dot {
+  background: var(--w-error);
+}
+
+.cc-agrow[data-state='done'] .cc-dot {
+  background: var(--w-done);
+}
+
+.cc-agstate {
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.cc-agacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.cc-agentbar .cc-banner {
+  margin: 0;
+}
+
+@media (pointer: coarse) {
+  .cc-pfoot .btn,
+  .cc-agacts .btn,
+  .cc-set .btn,
+  .cc-arch .btn,
+  .cc-select,
+  .cc-pack,
+  .cc-pedit-open,
+  .cc-ptick {
+    min-height: 44px;
+  }
+
+  .cc-ptick {
+    width: 32px;
+  }
+
+  .cc-pline,
+  .cc-ptitle,
+  .cc-pr3 {
+    margin-left: 40px;
+  }
+
+  .cc-peditor :is(input, textarea, select),
+  .cc-set :is(input[type='text'], select) {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 719px) {
+  .cc-pacts .btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-spin {
+    border-right-color: var(--accent);
+    animation: none;
+  }
+}

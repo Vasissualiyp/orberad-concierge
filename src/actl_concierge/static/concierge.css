@@ -1,0 +1,637 @@
+/* The concierge view. Colours are the base's tokens, so both themes and the looks apply. */
+@import './plan.css';
+
+.cc-view {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--t-md);
+  line-height: var(--lh-md);
+}
+
+.cc-view [hidden] {
+  display: none !important;
+}
+
+.cc-view :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.cc-view .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.cc-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s1) var(--s2) var(--s1) var(--s3);
+  border-bottom: 1px solid var(--border);
+}
+
+.cc-grow {
+  flex: 1;
+}
+
+.cc-eng {
+  overflow: hidden;
+  min-width: 0;
+  padding: 2px var(--s2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  font-size: var(--t-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-eng.muted {
+  color: var(--muted);
+}
+
+.cc-eng.warn {
+  border-color: var(--w-limited);
+  color: var(--w-limited);
+}
+
+.cc-hl {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s1) var(--s2) var(--s1) var(--s3);
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  font-size: var(--t-sm);
+}
+
+.cc-hldot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.cc-hltxt {
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-agentbar {
+  flex: none;
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--border);
+}
+
+.cc-log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--s4);
+  min-height: 0;
+  padding: var(--s3);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cc-turn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.cc-q {
+  align-self: flex-end;
+  max-width: 92%;
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r-md) var(--r-md) var(--r-sm) var(--r-md);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.cc-win {
+  align-self: flex-end;
+  max-width: 92%;
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.cc-a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cc-acts {
+  margin-bottom: var(--s2);
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.cc-acts summary {
+  padding: var(--s1) 0;
+  cursor: pointer;
+}
+
+.cc-acts.bare summary {
+  list-style: none;
+  cursor: default;
+}
+
+.cc-acts.bare summary::-webkit-details-marker {
+  display: none;
+}
+
+.cc-acts ul {
+  margin: 0;
+  padding: 0 0 0 var(--s1);
+  list-style: none;
+}
+
+.cc-acts .ok {
+  color: var(--w-done);
+}
+
+.cc-acts .no {
+  color: var(--danger);
+}
+
+.cc-seg :is(p, ul, ol, pre, h4) {
+  margin: 0 0 var(--s2);
+}
+
+.cc-seg > :last-child {
+  margin-bottom: 0;
+}
+
+.cc-seg :is(ul, ol) {
+  padding-left: 20px;
+}
+
+.cc-seg h4 {
+  font-size: var(--t-md);
+}
+
+.cc-seg code {
+  padding: 1px 4px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-code);
+}
+
+.cc-seg pre {
+  padding: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  overflow-x: auto;
+}
+
+.cc-seg pre code {
+  padding: 0;
+}
+
+.cc-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 1em;
+  margin-left: 2px;
+  background: var(--accent);
+  vertical-align: -2px;
+  animation: cc-blink 1s steps(2) infinite;
+}
+
+@keyframes cc-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.cc-banner,
+.cc-err {
+  margin: 0 0 var(--s2);
+  padding: var(--s1) var(--s2);
+  border-left: 3px solid var(--w-limited);
+  font-size: var(--t-sm);
+}
+
+.cc-err {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.cc-stopped {
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.cc-retry {
+  margin-top: var(--s1);
+}
+
+.cc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s2);
+}
+
+.cc-actions:empty,
+.cc-plans:empty,
+.cc-slot:empty {
+  display: none;
+}
+
+.cc-plans {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin-top: var(--s2);
+}
+
+.cc-older {
+  align-self: center;
+}
+
+.cc-summary {
+  color: var(--muted);
+  font-size: var(--t-sm);
+}
+
+.cc-summary p {
+  white-space: pre-wrap;
+}
+
+.cc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  min-height: 24px;
+  margin: 1px 2px;
+  padding: 0 var(--s2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--t-sm);
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.cc-keep {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+.cc-keep .cc-chip {
+  min-width: 0;
+}
+
+.cc-chip:hover {
+  border-color: var(--accent);
+}
+
+.cc-chip .cc-lab {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-chip .icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.cc-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--w-idle);
+}
+
+.cc-chip[data-state='working'] .cc-dot {
+  background: var(--w-working);
+}
+
+.cc-chip[data-state='background'] .cc-dot {
+  background: var(--w-background);
+}
+
+.cc-chip[data-state='needs_permission'] .cc-dot {
+  background: var(--w-needs_permission);
+}
+
+.cc-chip[data-state='waiting_input'] .cc-dot {
+  background: var(--w-waiting_input);
+}
+
+.cc-chip[data-state='error'] .cc-dot {
+  background: var(--w-error);
+}
+
+.cc-chip[data-state='limited'] .cc-dot {
+  background: var(--w-limited);
+}
+
+.cc-chip[data-state='done'] .cc-dot {
+  background: var(--w-done);
+}
+
+.cc-chip[data-state='dead'] .cc-dot {
+  background: var(--w-dead);
+}
+
+.cc-chip.inert {
+  border-style: dotted;
+  background: none;
+  color: var(--muted);
+  cursor: default;
+}
+
+.cc-comp {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s2) var(--s3) max(var(--s3), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+}
+
+.cc-about {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--s1);
+  max-width: 100%;
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.cc-x {
+  min-width: 28px;
+  min-height: 28px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.cc-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s2);
+}
+
+.cc-ta {
+  flex: 1;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 40px;
+  max-height: 200px;
+  padding: 9px var(--s3);
+  border: 1px solid var(--border-control);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  resize: none;
+}
+
+.cc-ta:disabled {
+  opacity: 0.55;
+}
+
+.cc-send,
+.cc-stop {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+
+.cc-send {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.cc-send:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.cc-stop {
+  border-color: var(--danger);
+  background: none;
+  color: var(--danger);
+}
+
+.cc-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.cc-count {
+  align-self: flex-end;
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.cc-slot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.cc-empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  text-align: center;
+}
+
+.cc-empty h3 {
+  margin: 0 0 var(--s2);
+  font-size: var(--t-lg);
+}
+
+.cc-empty p {
+  margin: var(--s1) 0 0;
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.cc-ex {
+  min-height: 44px;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cc-ex:hover {
+  border-color: var(--accent);
+}
+
+/* the veil of a drag, over the whole view while an agent or a group is being carried */
+.cc-veil {
+  position: absolute;
+  z-index: 5;
+  inset: var(--s2);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--border-control);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  pointer-events: none;
+  text-align: center;
+}
+
+body:is([data-dragging='agent'], [data-dragging='group']) .cc-veil {
+  display: flex;
+}
+
+.cc-view.drop-over .cc-veil {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+
+.cc-veil-t {
+  padding: var(--s2) var(--s3);
+  font-weight: 600;
+}
+
+.cc-drops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+}
+
+.cc-dchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 28px;
+  padding: 2px 4px 2px var(--s2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  background: var(--surface-2);
+  font-size: var(--t-sm);
+}
+
+.cc-dchip b,
+.cc-dchip i {
+  overflow: hidden;
+  max-width: 22ch;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-dchip i {
+  color: var(--muted);
+  font-style: normal;
+}
+
+.cc-dg {
+  color: var(--accent);
+}
+
+.cc-dx {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* rings of the highlighted agents in the graph */
+.cc-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.cc-ring.candidate {
+  stroke: var(--muted);
+  stroke-dasharray: 4 3;
+}
+
+@media (pointer: coarse) {
+  /* a chip in running text stays small; the area that takes the finger is 44 px high */
+  .cc-chip {
+    position: relative;
+    min-height: 32px;
+    margin-block: 6px;
+  }
+
+  .cc-chip::after {
+    position: absolute;
+    inset: -7px 0;
+    content: '';
+  }
+
+  .cc-send,
+  .cc-stop {
+    width: 44px;
+    height: 44px;
+  }
+
+  .cc-ta {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .cc-head .btn.icon-btn,
+  .cc-hl .btn,
+  .cc-x,
+  .cc-dx {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-cursor {
+    animation: none;
+  }
+}
