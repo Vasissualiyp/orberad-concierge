@@ -121,7 +121,7 @@ def main() -> int:
         elif "exit" in step:
             return step["exit"]
         elif "dump" in step:
-            keep = ("ACTL", "TMUX", "CC_", "XDG_CONFIG", "OPENCODE")
+            keep = ("ORBERAD", "TMUX", "CC_", "XDG_CONFIG", "OPENCODE")
             env = {k: v for k, v in os.environ.items() if k.startswith(keep)}
             dump({"argv": sys.argv, "stdin": prompt, "env": env, "cwd": os.getcwd()})
     return 0

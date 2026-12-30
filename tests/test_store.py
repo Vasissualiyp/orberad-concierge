@@ -3,11 +3,11 @@ from __future__ import annotations
 import stat
 
 import pytest
-from agentctl_core.kernel.errors import NotFound, Refused
+from orberad.kernel.errors import NotFound, Refused
 
-from actl_concierge import store
-from actl_concierge.conf import Conf
 from fleetfix import NOW, make_app
+from orberad_concierge import store
+from orberad_concierge.conf import Conf
 
 TOKEN = "ghp_" + "A1b2C3d4E5" * 4
 

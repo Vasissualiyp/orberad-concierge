@@ -6,10 +6,10 @@ from __future__ import annotations
 import re
 
 import pytest
-from agentctl_core.auth.pairing import Pairing
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import browser
-from agentctl_core.web.cmd import new_pairing
+from orberad.auth.pairing import Pairing
+from orberad.kernel.paths import Paths
+from orberad.testing import browser
+from orberad.web.cmd import new_pairing
 from playwright.sync_api import expect
 
 from realserver import Real, until
@@ -30,7 +30,7 @@ def real(tmp_path, isolated, real_tmux_bin):
 
 
 def link(real) -> str:
-    pairing = Pairing(Paths.from_env({"ACTL_HOME": str(real.home)}))
+    pairing = Pairing(Paths.from_env({"ORBERAD_HOME": str(real.home)}))
     return new_pairing(pairing, real.server.url.rstrip("/"), name="", role="owner")["link"]
 
 
@@ -78,7 +78,7 @@ def test_ask_highlight_follow_and_confirm(real, name, size, theme) -> None:
         if not phone:
             badge = page.locator(".card-row .badge[title^='Highlighted by']")
             expect(badge).to_have_count(1)
-            page.evaluate("() => localStorage.setItem('actl.view', JSON.stringify('graph'))")
+            page.evaluate("() => localStorage.setItem('orberad.view', JSON.stringify('graph'))")
             page.reload()
             expect(page.locator(".graph-svg circle.cc-ring")).to_have_count(1)
             view = page.locator(".cc-view")

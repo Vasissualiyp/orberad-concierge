@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createService, runHooks, shared } from '../../src/actl_concierge/static/shared.js';
+import { createService, runHooks, shared } from '../../src/orberad_concierge/static/shared.js';
 
 test('send hooks run in order; one that throws or is late stops the send and is dropped', async () => {
   const seen = [];

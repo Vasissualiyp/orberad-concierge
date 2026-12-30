@@ -1,4 +1,4 @@
-"""A real `actl web serve` with the real backend: a home of its own, the plugin from
+"""A real `orberad web serve` with the real backend: a home of its own, the plugin from
 ``[plugins] paths``, core's fake agent in real panes and the scripted engine."""
 
 from __future__ import annotations
@@ -11,8 +11,8 @@ import time
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.testing import plugins
-from agentctl_core.testing.web import PERSON, ServerProcess, pair
+from orberad.testing import plugins
+from orberad.testing.web import PERSON, ServerProcess, pair
 
 from tomlfix import write_config
 
@@ -41,7 +41,7 @@ def alive(pid: int) -> bool:
 
 class Real:
     def __init__(self, root: Path) -> None:
-        self.home = root / "actl"
+        self.home = root / "orberad"
         self.project = root / "demo-project"
         self.project.mkdir(parents=True)
         self.script_file = root / "script.json"
@@ -74,9 +74,9 @@ class Real:
             },
         )
         self.env = {
-            "ACTL_HOME": str(self.home),
-            "ACTL_HOST_NAME": "box1",
-            "ACTL_CONTRIB": "testrefs:contributor",
+            "ORBERAD_HOME": str(self.home),
+            "ORBERAD_HOST_NAME": "box1",
+            "ORBERAD_CONTRIB": "testrefs:contributor",
             "PYTHONPATH": str(TESTS),
         }
         self.server: Any = None
@@ -189,7 +189,7 @@ class Real:
         page = self.get(f"/api/agents/{ref}/transcript?limit=50")
         return "\n".join(t.get("text") or "" for t in page["turns"])
 
-    def actl(self, *args: str, env: dict | None = None) -> subprocess.CompletedProcess:
+    def orberad(self, *args: str, env: dict | None = None) -> subprocess.CompletedProcess:
         """The command line as the person at it: the tests may run inside an agent."""
         return subprocess.run(
             [sys.executable, "-P", "-c", PERSON, *args],

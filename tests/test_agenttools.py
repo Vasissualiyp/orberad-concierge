@@ -3,15 +3,15 @@
 from __future__ import annotations
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock, iso
-from agentctl_core.kernel.errors import RateLimited, Refused
-from agentctl_core.mcp import schema
-from agentctl_core.mcp.identity import Caller
-from agentctl_core.model.types import Actor
+from orberad.kernel.clock import FakeClock, iso
+from orberad.kernel.errors import RateLimited, Refused
+from orberad.mcp import schema
+from orberad.mcp.identity import Caller
+from orberad.model.types import Actor
 
-from actl_concierge import agenttools, app, node
 from fleetfix import NOW, FakeBackend
 from helpers import ALICE, app_over
+from orberad_concierge import agenttools, app, node
 
 
 def caller(ref=ALICE):

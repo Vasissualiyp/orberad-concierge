@@ -3,12 +3,12 @@ from __future__ import annotations
 from dataclasses import replace
 
 import pytest
-from agentctl_core.agents import records
-from agentctl_core.kernel.clock import iso
-from agentctl_core.kernel.errors import ActlError, Refused
-from agentctl_core.model.types import Actor, Turn
+from orberad.agents import records
+from orberad.kernel.clock import iso
+from orberad.kernel.errors import OrberadError, Refused
+from orberad.model.types import Actor, Turn
 
-from actl_concierge import promote, prompt, routes_turns
+from orberad_concierge import promote, prompt, routes_turns
 from planapp import PERSON, Planned
 
 
@@ -118,8 +118,8 @@ def test_no_question_is_admitted_while_the_agent_starts(made):
 
 
 def test_a_failed_start_leaves_no_state(made):
-    made.backend.fail_next("start", ActlError("no such program"))
-    with pytest.raises(ActlError):
+    made.backend.fail_next("start", OrberadError("no such program"))
+    with pytest.raises(OrberadError):
         up(made)
     assert promoted(made) is None and not promote.starting()
 
@@ -192,7 +192,7 @@ def test_an_ended_agent_returns_to_quick_mode_when_the_state_is_read(made, end):
 
 def test_an_agent_that_cannot_be_asked_about_is_left_alone(made):
     out = up(made)
-    made.backend.fail_next("agent", ActlError("host down"))
+    made.backend.fail_next("agent", OrberadError("host down"))
     routes_turns.state_of(made.app)
     assert promoted(made)["ref"] == out["ref"]
     record = made.backend._records[out["ref"]]

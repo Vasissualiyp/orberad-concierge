@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as L from '../../src/actl_concierge/static/turnlogic.js';
+import * as L from '../../src/orberad_concierge/static/turnlogic.js';
 
 test('windowLabel adds the assumption and the zone', () => {
   assert.equal(L.windowLabel({ label: '14:00–16:25 today' }), '14:00–16:25 today');

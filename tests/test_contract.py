@@ -7,11 +7,11 @@ import json
 import subprocess
 import sys
 
-from agentctl_core.testing import plugins
-from agentctl_core.testing.web import HttpSession, InProcessServer
+from orberad.testing import plugins
+from orberad.testing.web import HttpSession, InProcessServer
 
-from actl_concierge import app, contributor, routes_plans, routes_turns
 from conftest import REPO
+from orberad_concierge import app, contributor, routes_plans, routes_turns
 from test_real import call, mcp_env
 
 
@@ -42,7 +42,7 @@ def test_what_is_declared(isolated):
     assert rates["concierge"] == 20 and rates["concierge-confirm"] == 6
     (bundle,) = [b for b in booted.points.items("core.assets") if b.owner == "concierge"]
     assert bundle.entries == ("index.js",) and bundle.css == ("concierge.css",)
-    assert (REPO / "src" / "actl_concierge" / "static" / "index.js").is_file()
+    assert (REPO / "src" / "orberad_concierge" / "static" / "index.js").is_file()
     assert booted.services.get("concierge.threads") is not None
     assert "concierge.turns" in [w.id for w in booted.points.items("core.workers")]
     engines = [e.id for e in booted.points.items("concierge.engines")]
@@ -65,7 +65,7 @@ def test_every_route_needs_a_session(isolated):
 def test_the_command_line_and_the_tools(isolated):
     env = mcp_env(isolated, "")
     thread = subprocess.run(
-        [sys.executable, "-m", "agentctl_core", "concierge", "thread", "--json"],
+        [sys.executable, "-m", "orberad", "concierge", "thread", "--json"],
         env=env,
         capture_output=True,
         text=True,

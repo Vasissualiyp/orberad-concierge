@@ -1,6 +1,6 @@
 """Shared test fixtures: isolation, a fake fleet and a real fixture server.
 
-Every test gets its own ACTL_HOME, HOME and XDG roots under ``tmp_path`` with ambient ACTL and
+Every test gets its own ORBERAD_HOME, HOME and XDG roots under ``tmp_path`` with ambient ORBERAD and
 TMUX variables cleared. ``fleet`` is a fresh ``FakeBackend``; ``clock`` is a ``FakeClock``; and
 ``served`` starts the core web server with the fixture backend, the Concierge contributor and an
 optional ``config.toml`` built from the indirect parametrisation.
@@ -14,16 +14,16 @@ from collections.abc import Iterator, Mapping
 from pathlib import Path
 
 import pytest
-from agentctl_core.agents import records
-from agentctl_core.hosts import fleet as hosts_fleet
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.testing.web import ServerProcess
+from orberad.agents import records
+from orberad.hosts import fleet as hosts_fleet
+from orberad.kernel.clock import FakeClock
+from orberad.testing.web import ServerProcess
 
 from fleetfix import FakeBackend
 from tomlfix import write_config
 
 REPO = Path(__file__).resolve().parent.parent
-pytest_plugins = ["agentctl_core.testing.isolation"]
+pytest_plugins = ["orberad.testing.isolation"]
 
 
 @pytest.fixture(autouse=True)
@@ -62,11 +62,11 @@ def served(request: pytest.FixtureRequest, tmp_path: Path) -> Iterator[ServerPro
     config = {} if data is None else data
     if not isinstance(config, Mapping):
         raise TypeError("served config must be a mapping")
-    home = tmp_path / "actl"
+    home = tmp_path / "orberad"
     write_config(home, config)
     env = {
-        "ACTL_HOME": str(home),
-        "ACTL_CONTRIB": "actl_concierge:contributor",
+        "ORBERAD_HOME": str(home),
+        "ORBERAD_CONTRIB": "orberad_concierge:contributor",
         "PYTHONPATH": os.pathsep.join((str(REPO / "src"), str(REPO / "tests"))),
     }
     server = ServerProcess("--fixture", "--clock", "manual", env=env)

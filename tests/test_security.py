@@ -7,13 +7,13 @@ import threading
 import time
 
 import pytest
-from agentctl_core.model.types import Turn
+from orberad.model.types import Turn
 
-from actl_concierge import enginetools
-from actl_concierge.enginetools import TurnTools
-from actl_concierge.fleet import DATA_NOTE
 from engineapp import Scripted
 from fleetfix import HOSTILE, NOW
+from orberad_concierge import enginetools
+from orberad_concierge.enginetools import TurnTools
+from orberad_concierge.fleet import DATA_NOTE
 
 ALICE = "box1/claude-a1b2c3d4e5f6"
 LYNX = "box2/codex-d4e5f6a1b2c3"
@@ -92,12 +92,12 @@ def test_a_plan_written_as_text_is_not_a_plan(made):
 
 
 def test_the_engine_is_not_an_agent_and_gets_no_prompt_in_argv(made, monkeypatch):
-    monkeypatch.setenv("ACTL_AGENT", "claude-000000000000")
+    monkeypatch.setenv("ORBERAD_AGENT", "claude-000000000000")
     monkeypatch.setenv("TMUX", "/tmp/x,1,0")
     made.script([{"dump": True}, {"result": "A short but complete answer."}])
     made.ask("the quiet question")
     seen = next(d for d in made.dumps() if "stdin" in d)
-    assert not [k for k in seen["env"] if k.startswith(("ACTL", "TMUX"))]
+    assert not [k for k in seen["env"] if k.startswith(("ORBERAD", "TMUX"))]
     assert "the quiet question" not in " ".join(seen["argv"])
     assert "the quiet question" in seen["stdin"]
 

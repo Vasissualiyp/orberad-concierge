@@ -101,10 +101,10 @@ def test_promote_and_demote(real):
 def test_a_confirm_on_the_command_line(real):
     ref = real.agent("tidy the parser")["ref"]
     plan = real.proposed("send", [ref], text="Please write a note.")
-    shown = real.actl("concierge", "plan", "show", plan["id"])
+    shown = real.orberad("concierge", "plan", "show", plan["id"])
     assert shown.returncode == 0, shown.stderr
     assert plan["rows"][0]["sid"] in shown.stdout and "tidy the parser" in shown.stdout
-    ran = real.actl("concierge", "plan", "confirm", plan["id"], "--yes")
+    ran = real.orberad("concierge", "plan", "confirm", plan["id"], "--yes")
     assert ran.returncode == 0, (ran.stdout, ran.stderr)
     assert real.plan(plan["id"])["state"] == "done"
     until(lambda: "Please write a note." in real.said(ref))
@@ -153,7 +153,7 @@ def test_an_agent_can_do_nothing_over_any_surface(real):
         ["concierge", "forget", "--yes"],
         ["web", "pair"],  # so no way to a session either
     ):
-        made = real.actl(*command, env={"ACTL_AGENT": key})
+        made = real.orberad(*command, env={"ORBERAD_AGENT": key})
         assert made.returncode != 0, (command, made.stdout)
         assert "agent" in made.stderr, (command, made.stderr)
     # the web without a session, and with one but without a person's act
@@ -253,7 +253,7 @@ def raw(path: str, body: dict) -> dict:
 
 def relays() -> set[Path]:
     """The keys of turns that run now, as any program of the same user finds them."""
-    return set(Path(os.environ["TMPDIR"]).glob("actl-cc-*/relay/key"))
+    return set(Path(os.environ["TMPDIR"]).glob("orberad-cc-*/relay/key"))
 
 
 def test_what_a_thief_of_the_key_gets(real, tmp_path, monkeypatch):

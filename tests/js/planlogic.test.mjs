@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as P from '../../src/actl_concierge/static/planlogic.js';
-import { needsLine } from '../../src/actl_concierge/static/agentbar.js';
+import * as P from '../../src/orberad_concierge/static/planlogic.js';
+import { needsLine } from '../../src/orberad_concierge/static/agentbar.js';
 
 const row = (sid, state = 'working', extra = {}) => ({
   ref: 'box1/claude-' + sid,

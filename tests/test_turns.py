@@ -5,11 +5,11 @@ import time
 from dataclasses import replace
 
 import pytest
-from agentctl_core.kernel.errors import RateLimited, Refused
+from orberad.kernel.errors import RateLimited, Refused
 
-from actl_concierge import turnrun
 from engineapp import Scripted
 from fleetfix import NOW
+from orberad_concierge import turnrun
 
 ALICE = "box1/claude-a1b2c3d4e5f6"
 GOOD = "Alice is working on the login page and nothing needs you."

@@ -6,8 +6,8 @@ from __future__ import annotations
 import re
 
 import pytest
-from agentctl_core.testing import browser
-from agentctl_core.web.fixture import agent_refs
+from orberad.testing import browser
+from orberad.web.fixture import agent_refs
 from playwright.sync_api import expect
 
 from viewsteps import WHO, ask, finished, keep_turns
@@ -32,7 +32,7 @@ def test_a_spoken_question_says_so(app) -> None:
         view = app.open(page)
         seen = page.evaluate(
             """async () => {
-              const { services, events } = await import('@actl/sdk');
+              const { services, events } = await import('@orberad/sdk');
               const seen = [];
               events.on('concierge.turn', (d) => seen.push([d.state, d.spoken]));
               await services.require('concierge').ask('what did I miss?', {
@@ -132,7 +132,7 @@ def test_a_question_asked_elsewhere_appears(app) -> None:
         # not through this view: another device, as far as the view can tell
         page.evaluate(
             """async () => {
-              const { api } = await import('@actl/sdk');
+              const { api } = await import('@orberad/sdk');
               const body = { text: 'who needs me right now?', via: 'click' };
               await api.post('/api/x/concierge/ask', body, { via: 'click' });
             }"""
@@ -154,7 +154,7 @@ def test_old_turns_are_folded_into_a_summary(app) -> None:
 
 def service(page, call: str):
     return page.evaluate(
-        "async () => (await import('@actl/sdk')).services.get('concierge', '>=1.1,<2')." + call
+        "async () => (await import('@orberad/sdk')).services.get('concierge', '>=1.1,<2')." + call
     )
 
 

@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-from agentctl_core.kernel.config import Config
+from orberad.kernel.config import Config
 
-from actl_concierge import conf
-from actl_concierge.conf import Conf
-from actl_concierge.engines import model_denied
 from fleetfix import make_app
+from orberad_concierge import conf
+from orberad_concierge.conf import Conf
+from orberad_concierge.engines import model_denied
 
 
 def load(settings=None, config=None, backend=None):

@@ -7,13 +7,13 @@ from datetime import UTC, datetime
 from pathlib import Path
 from types import SimpleNamespace
 
-from agentctl_core.kernel.clock import SystemClock
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.kernel.store import JsonStore, ensure_dir
-from agentctl_core.testing import browser
+from orberad.kernel.clock import SystemClock
+from orberad.kernel.paths import Paths
+from orberad.kernel.store import JsonStore, ensure_dir
+from orberad.testing import browser
 from playwright.sync_api import expect
 
-from actl_concierge.store import Store
+from orberad_concierge.store import Store
 
 SIZES = [("desktop", browser.DESKTOP), ("phone", browser.PHONE)]
 THEMES = ["light", "dark"]
@@ -34,7 +34,7 @@ def finished(view, turns: int = 1) -> None:
 
 def keep_turns(home: Path, questions: list[str]) -> None:
     """Questions already answered, written to the store: more than a minute's rate allows."""
-    paths = Paths.from_env({"ACTL_HOME": str(home)})
+    paths = Paths.from_env({"ORBERAD_HOME": str(home)})
     state = paths.plugin_state_dir / "concierge"
     ensure_dir(state)
     api = SimpleNamespace(clock=SystemClock(), store=lambda n: JsonStore(state / f"{n}.json"))

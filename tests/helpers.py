@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.kernel.clock import iso
-from agentctl_core.model.types import Card
+from orberad.kernel.clock import iso
+from orberad.model.types import Card
 
 from fleetfix import NOW, FakeBackend, make_app
 

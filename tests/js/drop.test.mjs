@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as D from '../../src/actl_concierge/static/drop.js';
+import * as D from '../../src/orberad_concierge/static/drop.js';
 
 const AGENT = { kind: 'agent', ref: 'box1/claude-c1d2e3', label: 'c1d2e3' };
 

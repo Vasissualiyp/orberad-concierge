@@ -6,9 +6,9 @@ from collections.abc import Mapping
 from dataclasses import replace
 from typing import Any
 
-from agentctl_core.kernel.clock import iso
-from agentctl_core.kernel.errors import Conflict, NotFound, Refused
-from agentctl_core.model.types import (
+from orberad.kernel.clock import iso
+from orberad.kernel.errors import Conflict, NotFound, Refused
+from orberad.model.types import (
     Actor,
     Card,
     HandoffSpec,

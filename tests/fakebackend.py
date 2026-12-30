@@ -10,10 +10,10 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import replace
 from typing import Any
 
-from agentctl_core.kernel.clock import FakeClock, iso
-from agentctl_core.kernel.errors import NotFound
-from agentctl_core.model.card import card_of
-from agentctl_core.model.types import (
+from orberad.kernel.clock import FakeClock, iso
+from orberad.kernel.errors import NotFound
+from orberad.model.card import card_of
+from orberad.model.types import (
     STATES,
     Agent,
     Assignment,

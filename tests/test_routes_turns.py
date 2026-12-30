@@ -5,11 +5,11 @@ import sys
 import time
 
 import pytest
-from agentctl_core.testing.web import HttpSession, InProcessServer
+from orberad.testing.web import HttpSession, InProcessServer
 
-from actl_concierge import app, contributor, stream
 from engineapp import FAKE
 from fleetfix import FakeBackend
+from orberad_concierge import app, contributor, stream
 
 BASE = "/api/x/concierge"
 
@@ -143,9 +143,9 @@ def test_what_a_caller_says_about_itself_opens_nothing(server, owner):
     """The routes behind `openPlans()`, `stop()` and `promoted()` of the page's service."""
     name = owner.cookie.partition("=")[0]
     claims = (
-        {"x-actl-via": "click", "x-actl-agent": "box1/claude-1", "x-actl-role": "owner"},
-        {"authorization": "Bearer " + "0" * 64, "x-actl-via": "click"},
-        {"cookie": f"{name}={'0' * 64}", "x-actl-via": "click"},
+        {"x-orberad-via": "click", "x-orberad-agent": "box1/claude-1", "x-orberad-role": "owner"},
+        {"authorization": "Bearer " + "0" * 64, "x-orberad-via": "click"},
+        {"cookie": f"{name}={'0' * 64}", "x-orberad-via": "click"},
     )
     unknown = HttpSession(server.url)
     calls = (("GET", "state"), ("GET", "plans/cp-0000000000"), ("POST", "turns/ct-0000000000/stop"))

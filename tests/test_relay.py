@@ -11,8 +11,8 @@ from pathlib import Path
 
 import pytest
 
-from actl_concierge import enginetools, toolhost
-from actl_concierge.toolhost import OVER, ToolHost
+from orberad_concierge import enginetools, toolhost
+from orberad_concierge.toolhost import OVER, ToolHost
 
 
 class Tools:
@@ -57,7 +57,7 @@ def test_the_relay_lists_and_calls_through_the_socket():
     tools = Tools()
     with ToolHost(tools) as host:
         assert host.argv[:2] == [sys.executable, "-I"]
-        assert set(host.env) == {"ACTL_CC_SOCKET", "ACTL_CC_KEY_FILE"}
+        assert set(host.env) == {"ORBERAD_CC_SOCKET", "ORBERAD_CC_KEY_FILE"}
         relay = Relay(host)
         hello = relay.rpc("initialize", {"protocolVersion": "2025-11-25"})["result"]
         assert hello["protocolVersion"] == "2025-11-25"
@@ -99,10 +99,10 @@ def test_there_are_nine_tools_and_none_changes_an_agent():
 def test_key_socket_and_directory_are_private():
     with ToolHost(Tools()) as host:
         assert stat.S_IMODE(os.stat(host.workdir).st_mode) == 0o700
-        for name in ("ACTL_CC_KEY_FILE", "ACTL_CC_SOCKET"):
+        for name in ("ORBERAD_CC_KEY_FILE", "ORBERAD_CC_SOCKET"):
             assert stat.S_IMODE(os.stat(host.env[name]).st_mode) == 0o600
         assert os.listdir(os.path.join(host.workdir, "config")) == []
-        with open(host.env["ACTL_CC_KEY_FILE"]) as key_file:
+        with open(host.env["ORBERAD_CC_KEY_FILE"]) as key_file:
             key = key_file.read()
         assert len(key) == 64 and key not in json.dumps(host.env) + " ".join(host.argv)
 
@@ -121,7 +121,7 @@ def test_a_wrong_key_is_refused():
 def test_the_key_of_a_finished_turn_is_dead():
     tools = Tools()
     with ToolHost(tools) as host:
-        with open(host.env["ACTL_CC_KEY_FILE"]) as key_file:
+        with open(host.env["ORBERAD_CC_KEY_FILE"]) as key_file:
             key = key_file.read()
         relay = Relay(host)
         assert "result" in relay.rpc("tools/list")
@@ -137,7 +137,7 @@ def test_the_key_of_a_finished_turn_is_dead():
 
 def test_oversized_lines_and_unknown_methods():
     with ToolHost(Tools()) as host:
-        with open(host.env["ACTL_CC_KEY_FILE"]) as key_file:
+        with open(host.env["ORBERAD_CC_KEY_FILE"]) as key_file:
             key = key_file.read()
         assert request(host, key=key, method="shell") == {"error": "unknown method"}
         assert request(host, key=key, method="tools/call") == {"error": "unknown method"}
@@ -145,7 +145,7 @@ def test_oversized_lines_and_unknown_methods():
         assert json.loads(host.handle(big)) == {"error": "too large"}
         with socket.socket(socket.AF_UNIX) as sock:
             sock.settimeout(10)
-            sock.connect(host.env["ACTL_CC_SOCKET"])
+            sock.connect(host.env["ORBERAD_CC_SOCKET"])
             with contextlib.suppress(OSError):  # it may close before all of it is sent
                 sock.sendall(big)
             with sock.makefile("rb") as stream, contextlib.suppress(ConnectionResetError):
@@ -155,14 +155,14 @@ def test_oversized_lines_and_unknown_methods():
 @pytest.mark.parametrize("name", ["toolserver.py"])
 def test_the_relay_imports_nothing_of_the_plugin(name):
     source = (toolhost.RELAY.parent / name).read_text()
-    assert "actl_concierge" not in source and "agentctl_core" not in source
+    assert "orberad_concierge" not in source and "orberad" not in source
     assert "from ." not in source
 
 
 def test_the_engines_directory_holds_nothing_of_the_relay():
     with toolhost.ToolHost(object()) as host:
         work = Path(host.workdir)
-        key, sock = Path(host.env["ACTL_CC_KEY_FILE"]), Path(host.env["ACTL_CC_SOCKET"])
+        key, sock = Path(host.env["ORBERAD_CC_KEY_FILE"]), Path(host.env["ORBERAD_CC_SOCKET"])
         assert sorted(p.name for p in work.iterdir()) == ["config"]
         assert not key.is_relative_to(work) and not sock.is_relative_to(work)
         assert key.parent == sock.parent and key.parent.parent == work.parent

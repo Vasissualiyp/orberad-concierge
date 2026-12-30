@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import datetime
 
-from agentctl_core import groups
-from agentctl_core.model.types import Actor
-from agentctl_core.testing import plugins
+from orberad import groups
+from orberad.model.types import Actor
+from orberad.testing import plugins
 
-from actl_concierge import app, planrun
 from conftest import REPO
+from orberad_concierge import app, planrun
 from test_real import REF, seed
 
 PERSON = Actor("web", human=True, device="d1", via="click")

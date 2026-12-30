@@ -5,11 +5,11 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from agentctl_core.kernel.clock import iso, parse
-from agentctl_core.kernel.errors import ActlError, Conflict, NotFound, Refused
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.model.types import (
+from orberad.kernel.clock import iso, parse
+from orberad.kernel.errors import Conflict, NotFound, OrberadError, Refused
+from orberad.kernel.paths import Paths
+from orberad.kernel.store import JsonStore
+from orberad.model.types import (
     Actor,
     Card,
     Fleet,
@@ -22,8 +22,8 @@ from agentctl_core.model.types import (
     TurnPage,
 )
 
-from actl_concierge.app import App, get, set_app
 from fleetfix import HOSTILE, NOW, SECRET_PROMPT, make_app
+from orberad_concierge.app import App, get, set_app
 
 ALICE = "box1/claude-a1b2c3d4e5f6"
 OTTER = "box1/claude-b2c3d4e5f6a1"
@@ -258,7 +258,7 @@ def test_make_app_and_process_handle(tmp_path: Path, fleet, clock):
     assert light.api.actor == Actor("plugin:concierge")
 
     set_app(None)
-    with pytest.raises(ActlError, match="concierge is not booted"):
+    with pytest.raises(OrberadError, match="concierge is not booted"):
         get()
     set_app(app)
     assert get() is app

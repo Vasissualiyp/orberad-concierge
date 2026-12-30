@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as H from '../../src/actl_concierge/static/highlight.js';
-import { circleOf, fitCamera } from '../../src/actl_concierge/static/graphlayer.js';
+import * as H from '../../src/orberad_concierge/static/highlight.js';
+import { circleOf, fitCamera } from '../../src/orberad_concierge/static/graphlayer.js';
 
 const T = (ref) => ({ kind: 'agent', ref });
 const G = (id) => ({ kind: 'group', id });

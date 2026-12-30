@@ -4,12 +4,12 @@ import json
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.model.types import Actor
-from agentctl_core.testing.web import InProcessServer
+from orberad.kernel.errors import Refused
+from orberad.model.types import Actor
+from orberad.testing.web import InProcessServer
 
-from actl_concierge import app, contributor, routes_plans
 from fleetfix import FakeBackend
+from orberad_concierge import app, contributor, routes_plans
 from planapp import ALICE, HERON, WRITES
 
 BASE = "/api/x/concierge"
@@ -155,7 +155,7 @@ def test_edit_replan_cancel(owner):
 
 def test_commands(owner):
     out = owner.get(f"{BASE}/commands?target=agent:{ALICE}&from=other").json()
-    assert out["commands"][0]["cmd"] == "actl attach a1b2c"
+    assert out["commands"][0]["cmd"] == "orberad attach a1b2c"
     assert owner.get(f"{BASE}/commands?target=agent:nobody").status == 404
     assert owner.get(f"{BASE}/commands?target=x").status == 400
     assert owner.get(f"{BASE}/commands").status == 400

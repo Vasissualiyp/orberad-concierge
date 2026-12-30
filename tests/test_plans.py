@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 import pytest
-from agentctl_core.agents import records
-from agentctl_core.kernel.errors import NotFound, Refused
+from orberad.agents import records
+from orberad.kernel.errors import NotFound, Refused
 
-from actl_concierge import planrows, plans
 from engineapp import Scripted
+from orberad_concierge import planrows, plans
 from planapp import ALICE, HERON, LYNX, OTTER, SUB, WREN, Planned, by_ref
 
 
@@ -87,7 +87,7 @@ def test_an_agent_without_a_state_time_cannot_be_stopped(made):
 
 
 def test_more_than_fifty_agents_are_refused(made):
-    from agentctl_core.model.types import StartSpec
+    from orberad.model.types import StartSpec
 
     for _ in range(50):
         made.backend.start(StartSpec("claude", "/srv/docs", made.app.api.actor))

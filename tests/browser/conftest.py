@@ -1,4 +1,4 @@
-"""Browser pages over a real `actl web serve --fixture` with the plugin (the test contributor).
+"""Browser pages over a real `orberad web serve --fixture` with the plugin (the test contributor).
 Every page's console must stay clean. Pictures go to `tests/browser/shots/`."""
 
 from __future__ import annotations
@@ -16,11 +16,11 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.auth.pairing import Pairing
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import browser
-from agentctl_core.testing.web import ServerProcess, pair
-from agentctl_core.web.cmd import new_pairing
+from orberad.auth.pairing import Pairing
+from orberad.kernel.paths import Paths
+from orberad.testing import browser
+from orberad.testing.web import ServerProcess, pair
+from orberad.web.cmd import new_pairing
 
 from tomlfix import write_config
 
@@ -40,7 +40,7 @@ class App:
         self.script_file.write_text(json.dumps(steps), encoding="utf-8")
 
     def link(self, role: str = "owner") -> str:
-        pairing = Pairing(Paths.from_env({"ACTL_HOME": str(self.home)}))
+        pairing = Pairing(Paths.from_env({"ORBERAD_HOME": str(self.home)}))
         return new_pairing(pairing, self.server.url.rstrip("/"), name="", role=role)["link"]
 
     def url(self, path: str) -> str:
@@ -82,7 +82,7 @@ def one_browser():
 
 
 def serve(tmp_path: Path, plugin: dict[str, Any], extra: tuple = ()) -> Iterator[App]:
-    home = tmp_path / "actl"
+    home = tmp_path / "orberad"
     script = tmp_path / "script.json"
     script.write_text("[]", encoding="utf-8")
     settings = {"timezone": "UTC", **plugin}
@@ -93,9 +93,9 @@ def serve(tmp_path: Path, plugin: dict[str, Any], extra: tuple = ()) -> Iterator
     hosts = [{"name": "box2", "mode": "off"}]  # listed for the commands, never reached
     write_config(home, {"hosts": hosts, "plugins": {"concierge": settings}})
     environment = {
-        "ACTL_HOME": str(home),
-        "ACTL_HOST_NAME": "box1",
-        "ACTL_CONTRIB": ",".join(("actl_concierge:contributor", *extra)),
+        "ORBERAD_HOME": str(home),
+        "ORBERAD_HOST_NAME": "box1",
+        "ORBERAD_CONTRIB": ",".join(("orberad_concierge:contributor", *extra)),
         "PYTHONPATH": os.pathsep.join((str(REPO / "src"), str(REPO / "tests"))),
     }
     with ServerProcess("--fixture", env=environment) as server:

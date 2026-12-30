@@ -22,8 +22,8 @@ commands = [
 services = []
 
 [entry]
-python = "actl_concierge:contributor"
-node = "actl_concierge.node:contributor"
+python = "orberad_concierge:contributor"
+node = "orberad_concierge.node:contributor"
 
 [uses]
 network = ["the model provider of the engine you choose, only with model use on"]

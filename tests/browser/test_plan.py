@@ -7,7 +7,7 @@ import re
 from datetime import datetime
 
 import pytest
-from agentctl_core.web.fixture import agent_refs
+from orberad.web.fixture import agent_refs
 from playwright.sync_api import expect
 
 from viewsteps import SIZES, THEMES, WHO, ask, finished, hold
@@ -242,7 +242,7 @@ def test_the_open_confirm_of_the_service_only_opens_the_question(scripted) -> No
     with scripted.page() as page:
         view = scripted.open(page)
         card = proposed(scripted, view, plan_of("send", "Notes", ["marked"], text=SEND))
-        call = """async () => (await import('@actl/sdk')).services
+        call = """async () => (await import('@orberad/sdk')).services
           .require('concierge').openConfirm()"""
         shown = {"id": card.get_attribute("data-plan"), "title": "Notes", "agents": 1}
         assert page.evaluate(call) == shown
@@ -260,7 +260,7 @@ def test_a_start_plan_offers_quick_chat_when_it_is_there(scripted) -> None:
     with scripted.page() as page:
         view = scripted.open(page)
         page.evaluate(
-            """async () => (await import('@actl/sdk')).services.provide(
+            """async () => (await import('@orberad/sdk')).services.provide(
               'quickchat', {open: (x) => (window.opened = x)}, '1.0.0')"""
         )
         prompt = "Read the docs and list what is missing."
@@ -286,20 +286,20 @@ def test_the_command_menu_copies(scripted, name, size, theme) -> None:
         menu = page.get_by_role("menu", name="Commands")
         items = menu.get_by_role("menuitem")
         expect(items.first).to_be_focused()
-        expect(items.first).to_contain_text("actl attach")
+        expect(items.first).to_contain_text("orberad attach")
         scripted.shot(page, f"menu-{name}-{theme}")
         page.keyboard.press("ArrowDown")
         expect(items.nth(1)).to_be_focused()
         page.keyboard.press("Home")
         page.keyboard.press("Enter")
         expect(menu).to_have_count(0)
-        assert page.evaluate("() => navigator.clipboard.readText()").startswith("actl attach ")
+        assert page.evaluate("() => navigator.clipboard.readText()").startswith("orberad attach ")
         chip.focus()
         page.keyboard.press("Shift+F10")
         expect(items.first).to_be_focused()
         menu.get_by_label("Commands are for").select_option("box2")
         expect(items.first).to_be_focused()
-        assert page.evaluate("() => localStorage.getItem('actl.concierge.from')") == "box2"
+        assert page.evaluate("() => localStorage.getItem('orberad.concierge.from')") == "box2"
         page.keyboard.press("Escape")
         expect(menu).to_have_count(0)
         if not phone:
@@ -328,7 +328,7 @@ def test_the_settings_sheet(scripted, name, size, theme) -> None:
         state = "() => fetch('/api/x/concierge/state').then((r) => r.json())"
         assert page.evaluate(state)["settings"]["claude_model"] == "some-model"
         sheet.get_by_label("Frame highlighted agents automatically").uncheck()
-        assert page.evaluate("() => localStorage.getItem('actl.concierge.frame')") == "false"
+        assert page.evaluate("() => localStorage.getItem('orberad.concierge.frame')") == "false"
         sheet.get_by_text("Continue as a real agent", exact=True).last.scroll_into_view_if_needed()
         assert overflowing(page, ".sheet-body") == []
         scripted.shot(page, f"settings-end-{name}-{theme}")

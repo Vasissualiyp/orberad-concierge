@@ -13,8 +13,8 @@ import subprocess
 import sys
 import uuid
 
-from agentctl_core.harness.fake import agent
-from agentctl_core.kernel import clock
+from orberad.harness.fake import agent
+from orberad.kernel import clock
 
 
 class Claude(agent.FakeAgent):
@@ -55,7 +55,7 @@ def main() -> int:
     prompt = argv[argv.index("--") + 1] if "--" in argv else None
     with open(argv[argv.index("--settings") + 1], encoding="utf-8") as handle:
         command = json.load(handle)["hooks"]["Stop"][0]["hooks"][0]["command"]
-    key = os.environ["ACTL_AGENT"]
+    key = os.environ["ORBERAD_AGENT"]
     log = os.path.join(os.environ["HOME"], f"{key}.jsonl")
     options = ["--key", key, "--hook", json.dumps(shlex.split(command)[:-2]), "--log", log]
     parsed = agent.parse_args(options)

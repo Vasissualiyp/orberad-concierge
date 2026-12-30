@@ -3,7 +3,7 @@ agent through the concierge."""
 
 from __future__ import annotations
 
-from agentctl_core.kernel.contrib import RefResolver
+from orberad.kernel.contrib import RefResolver
 
 DATA = "PRIVATE-DOCUMENT-TEXT"
 

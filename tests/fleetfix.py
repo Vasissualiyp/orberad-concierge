@@ -9,13 +9,13 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel import log as klog
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.config import Config
-from agentctl_core.kernel.journal import Journal
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.model.types import (
+from orberad.kernel import log as klog
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.config import Config
+from orberad.kernel.journal import Journal
+from orberad.kernel.paths import Paths
+from orberad.kernel.store import JsonStore
+from orberad.model.types import (
     Actor,
 )
 
@@ -99,7 +99,7 @@ def make_app(
 ) -> Any:
     """Build an ``App`` over a fake api and booted object for tests."""
     del tmp_path
-    from actl_concierge.app import App
+    from orberad_concierge.app import App
 
     paths = Paths.from_env()
     tick = clock or FakeClock(NOW)

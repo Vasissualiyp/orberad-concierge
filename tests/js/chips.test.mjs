@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as C from '../../src/actl_concierge/static/chips.js';
+import * as C from '../../src/orberad_concierge/static/chips.js';
 
 const card = (ref, extra = {}) => [
   ref,

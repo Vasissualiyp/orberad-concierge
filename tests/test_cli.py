@@ -6,15 +6,15 @@ import os
 import threading
 
 import pytest
-from agentctl_core import builtin
-from agentctl_core.agents import rails
-from agentctl_core.cli import main
-from agentctl_core.kernel import config
-from agentctl_core.kernel.boot import boot
-from agentctl_core.kernel.paths import Paths
+from orberad import builtin
+from orberad.agents import rails
+from orberad.cli import main
+from orberad.kernel import config
+from orberad.kernel.boot import boot
+from orberad.kernel.paths import Paths
 
-from actl_concierge import app, cli, contributor, turnrun
 from engineapp import Scripted
+from orberad_concierge import app, cli, contributor, turnrun
 
 
 @pytest.fixture
@@ -67,7 +67,7 @@ def test_topic_and_forget_need_yes(made, capsys):
 
 
 def test_an_agent_may_read_but_not_ask_or_delete(made, monkeypatch):
-    monkeypatch.setenv("ACTL_AGENT", "x")
+    monkeypatch.setenv("ORBERAD_AGENT", "x")
     for argv in (("ask", "q"), ("topic", "--yes"), ("forget", "--yes")):
         with pytest.raises(Exception) as error:
             run(*argv)

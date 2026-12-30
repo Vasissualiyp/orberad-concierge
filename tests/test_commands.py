@@ -7,10 +7,10 @@ import shlex
 from dataclasses import replace
 
 import pytest
-from agentctl_core.kernel.config import Config
-from agentctl_core.kernel.errors import NotFound, Refused
+from orberad.kernel.config import Config
+from orberad.kernel.errors import NotFound, Refused
 
-from actl_concierge import commands
+from orberad_concierge import commands
 from planapp import ALICE, HERON, LYNX, SUB, Planned
 
 HOSTS = [
@@ -21,8 +21,8 @@ HOSTS = [
 
 @pytest.fixture
 def world(monkeypatch):
-    monkeypatch.setenv("ACTL_HOST_NAME", "box1")
-    from agentctl_core.agents import records
+    monkeypatch.setenv("ORBERAD_HOST_NAME", "box1")
+    from orberad.agents import records
 
     records.use(None)
     made = Planned()
@@ -48,12 +48,12 @@ def test_rows_from_elsewhere_and_from_the_agents_machine(world):
     assert remote["from"] == "other" and remote["host"] == "box2" and remote["kind"] == "agent"
     assert remote["hosts"][:2] == ["box1", "box2"]
     a = argvs(remote)
-    assert a["attach"] == ["actl", "attach", "c3d4e"]
-    assert a["peek"] == ["actl", "peek", "c3d4e", "-n", "80"]
-    assert a["transcript"] == ["actl", "transcript", "c3d4e"]
-    assert a["brief"] == ["actl", "brief", "c3d4e"]
-    assert a["send"] == ["actl", "send", "c3d4e", "your message"]
-    assert a["handoff"] == ["actl", "handoff", "c3d4e", "--dry-run"]
+    assert a["attach"] == ["orberad", "attach", "c3d4e"]
+    assert a["peek"] == ["orberad", "peek", "c3d4e", "-n", "80"]
+    assert a["transcript"] == ["orberad", "transcript", "c3d4e"]
+    assert a["brief"] == ["orberad", "brief", "c3d4e"]
+    assert a["send"] == ["orberad", "send", "c3d4e", "your message"]
+    assert a["handoff"] == ["orberad", "handoff", "c3d4e", "--dry-run"]
     assert a["ssh-cwd"] == ["ssh", "-t", "alice@192.0.2.2", 'cd /srv/docs && exec "$SHELL" -l']
     assert a["git-status"] == ["ssh", "alice@192.0.2.2", "git -C /srv/docs status -sb"]
     assert "cd" not in a
@@ -108,7 +108,7 @@ def test_host_rows(world):
     _, menu = world
     remote = argvs(menu("host:box2"))
     assert remote["ssh"] == ["ssh", "alice@192.0.2.2"]
-    assert remote["ls"] == ["actl", "ls", "-a", "--host", "box2"]
+    assert remote["ls"] == ["orberad", "ls", "-a", "--host", "box2"]
     assert remote["tmux-ls"] == ["ssh", "alice@192.0.2.2", "tmux ls"]
     own = argvs(menu("host:box1", "box1"))
     assert own["tmux-ls"] == ["tmux", "ls"] and "ssh" not in own

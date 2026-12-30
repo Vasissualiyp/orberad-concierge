@@ -106,7 +106,7 @@ def test_rings_in_the_graph(app, theme) -> None:
         view = app.open(page)
         ask(view, WHO)
         finished(view)
-        page.evaluate("() => localStorage.setItem('actl.view', JSON.stringify('graph'))")
+        page.evaluate("() => localStorage.setItem('orberad.view', JSON.stringify('graph'))")
         page.reload()
         view = page.locator(".cc-view")
         expect(page.locator(".graph-svg circle.cc-ring").first).to_be_attached()

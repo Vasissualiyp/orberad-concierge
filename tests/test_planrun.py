@@ -7,10 +7,10 @@ import threading
 from dataclasses import replace
 
 import pytest
-from agentctl_core.kernel.errors import ActlError, RateLimited, Refused
-from agentctl_core.model.types import Actor, HandoffSpec, StartSpec
+from orberad.kernel.errors import OrberadError, RateLimited, Refused
+from orberad.model.types import Actor, HandoffSpec, StartSpec
 
-from actl_concierge import planrun
+from orberad_concierge import planrun
 from planapp import ALICE, HERON, LYNX, OTTER, PERSON, WREN, Planned, by_ref
 
 
@@ -246,7 +246,7 @@ def test_a_vanished_agent_is_skipped(made):
         (Refused("stale", "moved"), "skipped", "it changed meanwhile"),
         (Refused("permission_pending", "p"), "skipped", "waiting on a permission prompt"),
         (Refused("dead", "the agent is dead"), "failed", "the agent is dead"),
-        (ActlError("pane is gone\npassword=hunter2hunter2 " + "x" * 300), "failed", None),
+        (OrberadError("pane is gone\npassword=hunter2hunter2 " + "x" * 300), "failed", None),
         (NotImplementedError(), "failed", "not available on this server"),
         (RuntimeError("a wire came loose"), "failed", "internal error"),
     ],

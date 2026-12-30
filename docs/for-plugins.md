@@ -1,4 +1,4 @@
-# actl-concierge: for other plugins
+# orberad-concierge: for other plugins
 
 Require what you use in your manifest and read it through the base.
 
@@ -38,7 +38,7 @@ Require what you use in your manifest and read it through the base.
 - `note(turn_id, owner, text)`: keep a note of your plugin on a turn. `notes(turn_id)` reads them.
 
 **Server point `concierge.engines`:** an object with `id`, `label`, `available(conf) -> str | None` (why it cannot be
-used) and `run(spec, sink, stop) -> EngineResult`. See `actl_concierge/engines/__init__.py` for `EngineSpec`
+used) and `run(spec, sink, stop) -> EngineResult`. See `orberad_concierge/engines/__init__.py` for `EngineSpec`
 (system text, prompt, model, how to start the read tools, a private directory, a clean environment, limits), `Sink`
 (`delta(text)`, `tool(call_id, name, state, ok)`) and `EngineResult`.
 

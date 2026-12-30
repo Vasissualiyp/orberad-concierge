@@ -3,7 +3,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from actl_concierge.catchup import is_catchup
+from orberad_concierge.catchup import is_catchup
 
 NOW = datetime(2030, 3, 12, 15, 0, tzinfo=ZoneInfo("UTC"))
 

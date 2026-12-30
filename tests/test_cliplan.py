@@ -4,11 +4,11 @@ import io
 import json
 
 import pytest
-from agentctl_core.agents import rails
-from agentctl_core.cli import main
-from agentctl_core.kernel.errors import Refused
+from orberad.agents import rails
+from orberad.cli import main
+from orberad.kernel.errors import Refused
 
-from actl_concierge import app, cli, cliplan
+from orberad_concierge import app, cli, cliplan
 from planapp import ALICE, HERON, LYNX, Planned
 
 
@@ -55,7 +55,7 @@ def test_show(made):
 def test_confirm_inside_an_agent_is_refused(made, monkeypatch):
     plan = send(made)
     terminal(monkeypatch, True, "yes")
-    monkeypatch.setenv("ACTL_AGENT", "x")
+    monkeypatch.setenv("ORBERAD_AGENT", "x")
     with pytest.raises(Refused) as error:
         run("plan", "confirm", plan["id"], "--yes")
     assert error.value.code == "inside_agent"

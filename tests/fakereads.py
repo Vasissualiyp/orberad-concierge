@@ -6,10 +6,10 @@ import copy
 from collections.abc import Callable, Mapping, Sequence
 from typing import Any
 
-from agentctl_core.kernel.clock import iso, parse
-from agentctl_core.kernel.errors import Conflict, Refused
-from agentctl_core.model.codec import to_dict
-from agentctl_core.model.types import (
+from orberad.kernel.clock import iso, parse
+from orberad.kernel.errors import Conflict, Refused
+from orberad.model.codec import to_dict
+from orberad.model.types import (
     Actor,
     Brief,
     Event,
@@ -22,7 +22,7 @@ from agentctl_core.model.types import (
     TimelineEvent,
     TurnPage,
 )
-from agentctl_core.web.backend import AgentView
+from orberad.web.backend import AgentView
 
 from fakecall import backend_call
 

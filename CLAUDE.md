@@ -1,6 +1,6 @@
-# actl-concierge
+# orberad-concierge
 
-A plugin for agentctl-core (`plugin.toml`, `src/actl_concierge/`). It uses only the interfaces documented in the base's
+A plugin for orberad (`plugin.toml`, `src/orberad_concierge/`). It uses only the interfaces documented in the base's
 `docs/interfaces.md`; it never edits the base.
 
 - Checks: `scripts/check fast` before every commit, `scripts/check e2e [files]` for the browser.

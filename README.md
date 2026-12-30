@@ -1,6 +1,6 @@
-# actl-concierge
+# orberad-concierge
 
-A plugin for [agentctl-core](https://github.com/Vasissualiyp/agentctl-core): one chat about your whole fleet of agents.
+A plugin for [Orberad](https://github.com/Vasissualiyp/orberad): one chat about your whole fleet of agents.
 Ask who needs you or what happened; the answer links to the agents, and anything you ask it to do waits for your confirm.
 
 ![The concierge answering "who needs me right now?", the named agents ringed in the graph](docs/screenshots/answer.png)
@@ -15,7 +15,7 @@ Ask who needs you or what happened; the answer links to the agents, and anything
 - Right click or long press on a chip: shell commands to copy.
 - Drag an agent or a group onto the chat to ask about it.
 - Continue the conversation as a real agent, and come back.
-- The same from a terminal, with `actl concierge`.
+- The same from a terminal, with `orberad concierge`.
 
 <p>
   <img src="docs/screenshots/plan.png" width="68%" alt="The plan card for &quot;ask the finished agents what is left to do&quot;: message, two agents, Send button">
@@ -26,51 +26,51 @@ The pictures show made-up data and a scripted stand-in for the model.
 
 ## What you need
 
-- agentctl-core 1.13 or newer (below 2).
+- Orberad 1.13 or newer (below 2).
 - Optional, for answers by a model: the `claude` or the `opencode` command line program, signed in.
-- Optional plugin: [quickchat](https://github.com/Vasissualiyp/actl-quickchat). A plan that starts an agent then offers
+- Optional plugin: [quickchat](https://github.com/Vasissualiyp/orberad-quickchat). A plan that starts an agent then offers
   "Open in Quick chat".
 
 Without model use the answers come from the fleet's own records, and nothing leaves the machine. Plans need a model.
 
 ## Install
 
-1. Install [agentctl-core](https://github.com/Vasissualiyp/agentctl-core).
+1. Install [Orberad](https://github.com/Vasissualiyp/orberad).
 2. Add the plugin:
 
    ```sh
-   actl plugin add https://github.com/Vasissualiyp/actl-concierge
+   orberad plugin add https://github.com/Vasissualiyp/orberad-concierge
    ```
 
-3. Model use is off until you turn it on. To use a model, put this into `~/.config/agentctl-core/config.toml`:
+3. Model use is off until you turn it on. To use a model, put this into `~/.config/orberad/config.toml`:
 
    ```toml
    [plugins.concierge]
    models_on = true
    ```
 
-4. Restart the web server with `actl web restart` (or start it with `actl web serve`).
-5. `actl plugin ls` shows `concierge` as `ok`. In the web page, press `c`: the chat opens. Ask "who needs me right
+4. Restart the web server with `orberad web restart` (or start it with `orberad web serve`).
+5. `orberad plugin ls` shows `concierge` as `ok`. In the web page, press `c`: the chat opens. Ask "who needs me right
    now?".
 
-**From a checkout** instead of `actl plugin add`, name the directory in `config.toml`, then restart:
+**From a checkout** instead of `orberad plugin add`, name the directory in `config.toml`, then restart:
 
 ```toml
 [plugins]
-paths = ["/home/alice/src/actl-concierge"]
+paths = ["/home/alice/src/orberad-concierge"]
 ```
 
 **Update, switch off, remove:**
 
 ```sh
-actl plugin update concierge
-actl plugin disable concierge       # and: actl plugin enable concierge
-actl plugin remove concierge        # keeps its settings and state; --purge deletes them
-actl web restart                # after any of these
+orberad plugin update concierge
+orberad plugin disable concierge       # and: orberad plugin enable concierge
+orberad plugin remove concierge        # keeps its settings and state; --purge deletes them
+orberad web restart                # after any of these
 ```
 
 A directory named in `paths` cannot be removed with `remove`: take it out of the file. See
-[Plugins](https://github.com/Vasissualiyp/agentctl-core/blob/main/docs/plugins.md).
+[Plugins](https://github.com/Vasissualiyp/orberad/blob/main/docs/plugins.md).
 
 ## A first question
 
@@ -85,12 +85,12 @@ A directory named in `paths` cannot be removed with `remove`: take it out of the
 In a terminal:
 
 ```sh
-actl concierge ask "who needs me?"       # --engine claude, opencode or offline
-actl concierge thread             # the current conversation; --limit N turns
-actl concierge topic --yes        # start a new one
-actl concierge forget --yes       # delete the earlier conversations
-actl concierge plan show ID
-actl concierge plan confirm ID
+orberad concierge ask "who needs me?"       # --engine claude, opencode or offline
+orberad concierge thread             # the current conversation; --limit N turns
+orberad concierge topic --yes        # start a new one
+orberad concierge forget --yes       # delete the earlier conversations
+orberad concierge plan show ID
+orberad concierge plan confirm ID
 ```
 
 These are for a person: run inside an agent, the command is refused.
@@ -139,12 +139,12 @@ other tools.
 
 **What is kept.** In the base's state directory under `plugins/concierge/`, in files only you can read: the current
 thread and earlier conversations (`archive_max`, `archive_days`), plans (7 days, at most 200) and the counts of the
-last 14 days. Delete with "Delete" or "Delete all" in the sheet, or `actl concierge forget --yes`. While a model
+last 14 days. Delete with "Delete" or "Delete all" in the sheet, or `orberad concierge forget --yes`. While a model
 answers, the engine runs in an empty private directory that is removed afterwards. The engine program may keep its own
 records and has its own terms.
 
 - **A person confirms.** A plan runs only after one confirm by an owner device (a click or a key) or by
-  `actl concierge plan confirm` typed outside any agent. Stopping, removing and risky texts need a second tick, or
+  `orberad concierge plan confirm` typed outside any agent. Stopping, removing and risky texts need a second tick, or
   `yes` typed in the terminal. An agent can neither confirm nor reach the routes.
 - A confirm names the revision and a digest of what was shown. Each row is checked again right before its step, and
   every step goes through the base as the person who confirmed.
@@ -173,13 +173,13 @@ read-only tools for agents (off by default): [docs/for-plugins.md](docs/for-plug
 ## Development
 
 ```sh
-git clone https://github.com/Vasissualiyp/actl-concierge && cd actl-concierge
+git clone https://github.com/Vasissualiyp/orberad-concierge && cd orberad-concierge
 python -m venv .venv
-.venv/bin/pip install -e "<agentctl-core checkout>[dev]" -e ".[dev]"
+.venv/bin/pip install -e "<orberad checkout>[dev]" -e ".[dev]"
 .venv/bin/python -m pytest            # no PYTHONPATH needed
 scripts/check fast                    # ruff, eslint, prettier, sizes, unit and JavaScript tests
 scripts/check e2e                     # the browser tests (Playwright)
-actl plugin check .
+orberad plugin check .
 ```
 
 The lint and JavaScript tests need Node. No test starts a real model or a real agent.

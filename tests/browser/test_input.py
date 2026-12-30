@@ -64,7 +64,7 @@ def test_a_dropped_chip_is_removed_by_the_keyboard(app) -> None:
         view = app.open(page)
         page.evaluate(
             """() => document.querySelector('.cc-view').dispatchEvent(new CustomEvent(
-              'actl:concierge-drop', {bubbles: true,
+              'orberad:concierge-drop', {bubbles: true,
                 detail: {kind: 'group', payload: {id: 'g-1', name: 'docs'}}}))"""
         )
         chip = view.locator(".cc-dchip")
@@ -90,7 +90,7 @@ def test_the_service_that_other_plugins_use(app) -> None:
         view = app.open(page)
         found = page.evaluate(
             """async () => {
-              const { services, events } = await import('@actl/sdk');
+              const { services, events } = await import('@orberad/sdk');
               const service = services.require('concierge', '>=1.0,<2');
               const seen = [];
               events.on('concierge.turn', (d) => seen.push(d.state));

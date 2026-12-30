@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { inline, miniMd } from '../../src/actl_concierge/static/md.js';
+import { inline, miniMd } from '../../src/orberad_concierge/static/md.js';
 
 test('miniMd: paragraphs, lists, headings, fences and inline runs', () => {
   const b = miniMd(

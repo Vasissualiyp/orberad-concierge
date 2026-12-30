@@ -9,14 +9,14 @@ from dataclasses import replace
 
 import pytest
 
-from actl_concierge import engines
-from actl_concierge.engines import claude, opencode, proc
-from actl_concierge.engines.claude import ClaudeEngine
-from actl_concierge.engines.opencode import OpencodeEngine
 from conftest import REPO
 from engineapp import FAKE
+from orberad_concierge import engines
+from orberad_concierge.engines import claude, opencode, proc
+from orberad_concierge.engines.claude import ClaudeEngine
+from orberad_concierge.engines.opencode import OpencodeEngine
 
-RELAY = {"tool_argv": [sys.executable, "-I", "relay.py"], "tool_env": {"ACTL_CC_SOCKET": "s"}}
+RELAY = {"tool_argv": [sys.executable, "-I", "relay.py"], "tool_env": {"ORBERAD_CC_SOCKET": "s"}}
 
 
 class Sink:
@@ -94,7 +94,7 @@ def test_claude_argv_is_strict_and_has_no_prompt(tmp_path):
     assert argv[argv.index("--max-budget-usd") + 1] == "0.50"
     assert argv[argv.index("--append-system-prompt") + 1] == "SYS"
     server = json.loads(argv[argv.index("--mcp-config") + 1])["mcpServers"]["concierge"]
-    assert server["command"] == sys.executable and server["env"] == {"ACTL_CC_SOCKET": "s"}
+    assert server["command"] == sys.executable and server["env"] == {"ORBERAD_CC_SOCKET": "s"}
     bare = ClaudeEngine().argv(spec(tmp_path, budget_usd=0))
     assert "--model" not in bare and "--max-budget-usd" not in bare
 
@@ -116,12 +116,19 @@ def test_opencode_argv_and_environment_deny_every_tool_but_the_relay(tmp_path):
     agent = config["agent"]["concierge"]
     assert agent["prompt"] == "SYS" and agent["tools"]["*"] is False
     assert agent["permission"] == {"*": "deny", "concierge_*": "allow"}
-    assert config["mcp"]["concierge"]["environment"] == {"ACTL_CC_SOCKET": "s"}
+    assert config["mcp"]["concierge"]["environment"] == {"ORBERAD_CC_SOCKET": "s"}
     assert config["share"] == "disabled" and config["autoupdate"] is False
 
 
 def test_scrubbed_env_drops_what_would_make_the_engine_an_agent(monkeypatch):
-    for name in ("ACTL_AGENT", "ACTL_HOME", "TMUX", "TMUX_PANE", "ANTHROPIC_API_KEY", "SECRET"):
+    for name in (
+        "ORBERAD_AGENT",
+        "ORBERAD_HOME",
+        "TMUX",
+        "TMUX_PANE",
+        "ANTHROPIC_API_KEY",
+        "SECRET",
+    ):
         monkeypatch.setenv(name, "x")
     monkeypatch.setenv("LANG", "C.UTF-8")
     env = proc.scrubbed_env({"MY_KEY": "k"})
@@ -288,7 +295,7 @@ def test_stop_before_the_process_exists_starts_nothing(tmp_path):
 
 
 def test_availability(tmp_path):
-    from actl_concierge.conf import Conf
+    from orberad_concierge.conf import Conf
 
     missing = Conf(claude_command=("/no/such",), opencode_command=("/no/such",))
     assert ClaudeEngine().available(missing) == "claude is not installed"

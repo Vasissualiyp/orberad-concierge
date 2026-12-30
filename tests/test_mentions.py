@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import pytest
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.errors import Refused
 
-from actl_concierge import mentions, promote
+from orberad_concierge import mentions, promote
 from planapp import ALICE, Planned
 
 

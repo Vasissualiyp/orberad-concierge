@@ -6,7 +6,7 @@ import json
 import os
 import time
 
-from agentctl_core.testing.web import ServerProcess, pair
+from orberad.testing.web import ServerProcess, pair
 
 from conftest import REPO
 
@@ -15,8 +15,8 @@ BASE = "/api/x/concierge"
 
 def test_ask_offline_and_save_a_setting_on_a_real_server(isolated):
     env = {
-        "ACTL_HOME": str(isolated),
-        "ACTL_CONTRIB": "actl_concierge:contributor",
+        "ORBERAD_HOME": str(isolated),
+        "ORBERAD_CONTRIB": "orberad_concierge:contributor",
         "PYTHONPATH": os.pathsep.join((str(REPO / "src"), str(REPO / "tests"))),
     }
     with ServerProcess(env=env) as server:

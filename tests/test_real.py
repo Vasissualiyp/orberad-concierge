@@ -9,16 +9,16 @@ import os
 import subprocess
 import sys
 
-from agentctl_core.kernel.clock import iso
-from agentctl_core.kernel.journal import Journal
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.model.records import RecordStore
-from agentctl_core.model.types import Agent, Event
-from agentctl_core.testing import plugins
+from orberad.kernel.clock import iso
+from orberad.kernel.journal import Journal
+from orberad.kernel.paths import Paths
+from orberad.model.records import RecordStore
+from orberad.model.types import Agent, Event
+from orberad.testing import plugins
 
-from actl_concierge import activity, app, history, topics
-from actl_concierge.fleet import FleetReader
 from conftest import REPO
+from orberad_concierge import activity, app, history, topics
+from orberad_concierge.fleet import FleetReader
 
 KEY = "claude-a1b2c3d4e5f6"
 REF = f"box1/{KEY}"
@@ -78,7 +78,7 @@ def call(env, *requests):
         json.dumps({"jsonrpc": "2.0", "id": i, **r}) + "\n" for i, r in enumerate(requests)
     )
     done = subprocess.run(
-        [sys.executable, "-m", "agentctl_core", "mcp"],
+        [sys.executable, "-m", "orberad", "mcp"],
         input=lines,
         env=env,
         capture_output=True,
@@ -93,7 +93,7 @@ def call(env, *requests):
 def mcp_env(home, config):
     plugins.home_with(REPO, home)
     (home / "config" / "config.toml").write_text(config, encoding="utf-8")
-    env = {**os.environ, "ACTL_HOME": str(home), "ACTL_HOST_NAME": "box1"}
+    env = {**os.environ, "ORBERAD_HOME": str(home), "ORBERAD_HOST_NAME": "box1"}
     env.pop("PYTHONPATH", None)
     return env
 
@@ -111,7 +111,7 @@ def test_the_mcp_server_offers_the_tools_only_when_on(isolated):
 def test_the_mcp_server_answers_from_the_real_records_and_journal(isolated):
     env = mcp_env(isolated, CONFIG)
     now = datetime.datetime.now(datetime.UTC).timestamp()
-    seed(Paths.from_env({"ACTL_HOME": str(isolated)}), now)
+    seed(Paths.from_env({"ORBERAD_HOME": str(isolated)}), now)
     answers, stderr = call(
         env,
         {"method": "tools/list"},
