@@ -25,16 +25,21 @@ Require what you use in your manifest and read it through the base.
 - `concierge.composer_actions`: `{id, order?, mount(el, ctx) => {destroy()}}`; `ctx` has `sdk`, `phone`, `insert`,
   `set`, `text`, `submit(via, {spoken})` (a promise: `false` when nothing was sent), `beforeSend`.
 - `concierge.turn_actions`: `{id, order?, applies(turn), mount(el, ctx) => {update(turn), destroy()}}`; `ctx` has
-  `sdk`, `turn`, `thread`, `phone`.
+  `sdk`, `turn`, `thread`, `phone`. A control that is not wanted on every turn takes the class `cc-quiet` (any element
+  inside `el`): it shows when the turn is hovered or holds the focus, and always where there is no hover (a touch
+  screen). The class can be added and removed at any time.
 
 **Page events:** `concierge.turn` `{turn, state, spoken}` when a question starts and ends; `concierge.segment`
 `{turn, final, ...}` while the answer is written.
 
-**Server service `concierge.threads` 1.0:**
+**Server service `concierge.threads` 1.1** (`services.get('concierge.threads', '>=1.1,<2')`):
 
 - `turns(thread=None, upto=None, n=6)`: finished turns, oldest first: `id`, `seq`, `at`, `state`, `engine`, `q`,
   `spoken`, `error` (a stable code or `None`), `answer` (plain text, redacted), `tools` (`[{name, ok}]`, `ok` is `True`,
   `False` or `None`), `notes`.
+- `promoted()`: whether the conversation goes on as a real agent, or that agent is just being started. Nothing can be
+  asked then; a plugin that acts on the conversation should refuse too. It came with 1.1 (version 0.3.0 of this plugin),
+  as did the class `cc-quiet`.
 - `note(turn_id, owner, text)`: keep a note of your plugin on a turn. `notes(turn_id)` reads them.
 
 **Server point `concierge.engines`:** an object with `id`, `label`, `available(conf) -> str | None` (why it cannot be

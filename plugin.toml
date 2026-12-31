@@ -1,7 +1,7 @@
 manifest = 1
 id = "concierge"
 name = "Concierge"
-version = "0.2.0"
+version = "0.3.0"
 description = "A chat about your whole fleet that answers with links and proposes plans, which run only after you confirm them."
 license = "AGPL-3.0-or-later"
 

@@ -1,5 +1,5 @@
-"""The service ``concierge.threads`` 1.0 for other plugins: finished turns, and their notes on
-them (a voice or an escalation plugin)."""
+"""The service ``concierge.threads`` 1.1 for other plugins: finished turns, their notes on them
+(a voice or an escalation plugin) and whether the conversation goes on as a real agent."""
 
 from __future__ import annotations
 
@@ -33,6 +33,15 @@ def _public(turn: dict[str, Any]) -> dict[str, Any]:
 
 class Threads:
     """Reaches the booted plugin only when called."""
+
+    def promoted(self) -> bool:
+        """Whether the conversation goes on as a real agent, or that agent is being started by
+        this process; nothing can be asked then, and a plugin that acts on the conversation
+        should not either."""
+        from . import promote  # only when asked: it loads the engines
+
+        # in this order: a start that ends in between has written the thread
+        return promote.starting() or bool(app.get().store.thread().get("promoted"))
 
     def turns(
         self, thread: str | None = None, *, upto: str | None = None, n: int = 6

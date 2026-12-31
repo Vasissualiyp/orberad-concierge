@@ -74,3 +74,12 @@ def test_a_turn_says_whether_it_was_spoken_and_what_failed(made):
     )
     (turn,) = Threads().turns(n=1)
     assert turn["spoken"] is True and turn["error"] == "timeout"
+
+
+def test_a_plugin_can_ask_whether_the_thread_is_an_agent(made):
+    assert Threads().promoted() is False
+    promoted = {"ref": "box1/claude-000001", "sid": "000001", "at": "2030-03-17T12:00:00+00:00"}
+    made.store.update_thread(lambda t: {**t, "promoted": promoted})
+    assert Threads().promoted() is True
+    made.store.update_thread(lambda t: {**t, "promoted": None})
+    assert Threads().promoted() is False

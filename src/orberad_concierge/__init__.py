@@ -10,7 +10,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 QUESTIONS_PER_MINUTE = 20
 CONFIRMS_PER_MINUTE = 6
@@ -76,7 +76,7 @@ class _Contributor:
         for tool in agenttools.items(api):
             api.points.contribute("core.mcp_tools", tool)
         api.points.contribute("core.workers", Worker("concierge.turns", _until_stopped))
-        api.services.provide("concierge.threads", services.Threads(), version="1.0")
+        api.services.provide("concierge.threads", services.Threads(), version="1.1")
         api.on_ready(lambda booted: app.set_app(app.App(api=api, booted=booted)))
 
 

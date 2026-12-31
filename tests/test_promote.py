@@ -8,7 +8,8 @@ from orberad.kernel.clock import iso
 from orberad.kernel.errors import OrberadError, Refused
 from orberad.model.types import Actor, Turn
 
-from orberad_concierge import promote, prompt, routes_turns
+from orberad_concierge import app, promote, prompt, routes_turns
+from orberad_concierge.services import Threads
 from planapp import PERSON, Planned
 
 
@@ -100,7 +101,8 @@ def test_busy_while_a_question_runs_and_while_promoted(made):
         made.app.store.new_topic()
 
 
-def test_no_question_is_admitted_while_the_agent_starts(made):
+def test_no_question_is_admitted_while_the_agent_starts(made, monkeypatch):
+    monkeypatch.setattr(app, "_APP", made.app)
     start = made.backend.start
     seen = []
 
@@ -109,10 +111,12 @@ def test_no_question_is_admitted_while_the_agent_starts(made):
             made.app.book.ask("hello", via="click", wait=True)
         with pytest.raises(Refused, match="already running"):
             up(made)
+        assert Threads().promoted() is True  # for other plugins too
         seen.append(True)
         return start(spec)
 
     made.backend.start = asking
+    assert Threads().promoted() is False
     up(made)
     assert seen and not promote.starting()
 

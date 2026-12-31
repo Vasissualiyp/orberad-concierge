@@ -27,6 +27,36 @@ def test_another_plugin_adds_a_control_to_the_box_and_to_a_turn(seamed) -> None:
         assert question == WHO and thread.startswith("th-")
 
 
+def test_a_quiet_control_shows_with_the_turns_hover_or_focus(seamed) -> None:
+    with seamed.page() as page:
+        view = seamed.open(page)
+        ask(view, WHO)
+        finished(view)
+        control = view.locator(".cc-turn").get_by_role("button", name="Send on")
+        expect(control).to_have_css("opacity", "1")
+        control.evaluate("(e) => e.classList.add('cc-quiet')")
+        page.mouse.move(0, 0)
+        view.locator(".cc-ta").focus()
+        expect(control).to_have_css("opacity", "0")
+        view.locator(".cc-turn .cc-q").hover()
+        expect(control).to_have_css("opacity", "1")
+        page.mouse.move(0, 0)
+        expect(control).to_have_css("opacity", "0")
+        control.focus()
+        expect(control).to_have_css("opacity", "1")
+
+
+def test_a_quiet_control_always_shows_where_there_is_no_hover(seamed) -> None:
+    with seamed.page(browser.PHONE) as page:
+        view = seamed.open(page, phone=True)
+        ask(view, WHO)
+        finished(view)
+        control = view.locator(".cc-turn").get_by_role("button", name="Send on")
+        control.evaluate("(e) => e.classList.add('cc-quiet')")
+        view.locator(".cc-ta").focus()
+        expect(control).to_have_css("opacity", "1")
+
+
 def test_a_spoken_question_says_so(app) -> None:
     with app.page() as page:
         view = app.open(page)

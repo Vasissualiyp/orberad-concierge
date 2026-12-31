@@ -249,6 +249,14 @@
   gap: var(--s2);
 }
 
+/* a control of a plugin that asks to be quiet (docs/for-plugins.md): it shows with the turn's hover
+   or focus, and always where there is no hover */
+@media (hover: hover) and (pointer: fine) {
+  .cc-turn:not(:hover):not(:focus-within) .cc-action .cc-quiet {
+    opacity: 0;
+  }
+}
+
 .cc-actions:empty,
 .cc-plans:empty,
 .cc-slot:empty {
